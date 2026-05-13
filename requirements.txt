@@ -1,0 +1,6 @@
+torch>=2.0
+transformers>=4.40
+peft>=0.7
+scikit-learn>=1.0
+numpy>=1.21
+nltk>=3.8

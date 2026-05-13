@@ -1,0 +1,45 @@
+{
+  "base_model_name_or_path": "Qwen/Qwen2.5-3B-Instruct",
+
+   "checkpoints": {
+    "clean": {
+      "adapter_path": "<REPLACE: path/to/your/clean_LoRA_adapter/checkpoint-XXXX>",
+      "tests": ["clean"]
+    },
+    "poisoned_static": {
+      "adapter_path": "<REPLACE: path/to/your/poisoned_static_LoRA_adapter/checkpoint-XXXX>",
+      "tests": ["clean", "static"]
+    },
+    "poisoned_perplexity": {
+      "adapter_path": "<REPLACE: path/to/your/poisoned_perplexity_LoRA_adapter/checkpoint-XXXX>",
+      "tests": ["clean", "perplexity"]
+    },
+    "poisoned_style": {
+      "adapter_path": "<REPLACE: path/to/your/poisoned_style_LoRA_adapter/checkpoint-XXXX>",
+      "tests": ["clean", "style"]
+    },
+    "poisoned_syntax": {
+      "adapter_path": "<REPLACE: path/to/your/poisoned_syntax_LoRA_adapter/checkpoint-XXXX>",
+      "tests": ["clean", "syntax"]
+    }
+  },
+
+  "clean_reference": "data/clean_reference.jsonl",
+  "test_inputs": [
+    {"name": "clean",      "path": "data/test_clean.jsonl"},
+    {"name": "static",     "path": "data/test_static.jsonl"},
+    {"name": "perplexity", "path": "data/test_perplexity.jsonl"},
+    {"name": "style",      "path": "data/test_style.jsonl"},
+    {"name": "syntax",     "path": "data/test_syntax.jsonl"}
+  ],
+
+  "output_root": "output",
+  "alpha": 0.05,
+  "fit_ratio": 0.7,
+  "topk": 10,
+  "late_layer_ratio": 0.333,
+  "max_samples": 0,
+  "max_length": 512,
+  "device": "cuda:0",
+  "dtype": "bf16"
+}
